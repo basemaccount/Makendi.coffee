@@ -24,15 +24,16 @@ import {
 import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router";
 import ExperienceLayer from "./components/ExperienceLayer";
 import FormatLab from "./components/FormatLab";
+import GroupEcosystemBar from "./components/GroupEcosystemBar";
 import InquiryProgress from "./components/InquiryProgress";
 import { Link, NavLink } from "./components/TransitionLink";
 import { usePersistentState } from "./hooks/usePersistentState";
 
-const SITE_URL = String(import.meta.env.VITE_PUBLIC_SITE_URL || "https://makendi.coffee").replace(/\/$/, "");
+const SITE_URL = String(import.meta.env.VITE_PUBLIC_SITE_URL || "https://mckendi.com").replace(/\/$/, "");
 const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || "info@makendi.com").trim();
 const CONTACT_PHONE = "+90 216 340 70 28";
 const CONTACT_PHONE_HREF = "+902163407028";
-const CONTACT_WEBSITE = "www.makendi.coffee";
+const CONTACT_WEBSITE = "mckendi.com";
 
 const text = {
   en: {
@@ -288,7 +289,72 @@ function PrivacyPage({ language }) { useMeta(language === "tr" ? "Gizlilik — M
 
 function PageHero({eyebrow,title,copy,marker}) { return <section className="page-hero"><div className="shell page-hero__grid"><div><p className="eyebrow">{eyebrow}</p><h1>{title}</h1></div><div><span>{marker}</span><p>{copy}</p></div></div></section>; }
 
-function Footer({language,copy}) { return <footer className="site-footer"><div className="shell footer-lead"><div><p className="eyebrow eyebrow--gold">Makendi.coffee</p><h2>{language === "tr" ? "Üç format. Net bilgi. Doğrudan talep." : "Three formats. Clear information. Direct inquiry."}</h2></div><Link className="button button--gold" to="/contact">{copy.inquiry}<ArrowRight aria-hidden="true" /></Link></div><div className="shell footer-grid"><div className="footer-brand"><BrandLockup footer /><p>{language === "tr" ? "Sprey kurutulmuş, aglomere ve dondurularak kurutulmuş çözünebilir kahve için bilgi platformu." : "An information platform for spray dried, agglomerated and freeze dried soluble coffee."}</p></div><div><strong>{language === "tr" ? "Keşfet" : "Explore"}</strong><Link to="/products">{copy.nav.products}</Link><Link to="/process">{copy.nav.process}</Link><Link to="/applications">{copy.nav.applications}</Link></div><div><strong>{language === "tr" ? "İletişim" : "Contact"}</strong><Link to="/contact">{copy.nav.contact}</Link><Link to="/privacy">{language === "tr" ? "Gizlilik" : "Privacy"}</Link><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a><a href={`tel:${CONTACT_PHONE_HREF}`}>{CONTACT_PHONE}</a></div><div><strong>{language === "tr" ? "Web sitesi" : "Website"}</strong><span>{CONTACT_WEBSITE}</span><span>{language === "tr" ? "Resmî çözünebilir kahve platformu" : "Official soluble coffee platform"}</span><span>{language === "tr" ? "Resmî alan adı aktif" : "Official domain active"}</span></div></div><div className="shell footer-base"><span>© {new Date().getFullYear()} Makendi.coffee</span><span>{language === "tr" ? "Geçici yapay zekâ görselleri ürün fotoğraflarıyla değiştirilecektir" : "Temporary AI imagery will be replaced with product photography"}</span></div></footer>; }
+function Footer({ language, copy }) {
+  return (
+    <footer className="site-footer">
+      <div className="shell footer-lead">
+        <div>
+          <p className="eyebrow eyebrow--gold">Makendi.coffee</p>
+          <h2>
+            {language === "tr"
+              ? "Üç format. Net bilgi. Doğrudan talep."
+              : "Three formats. Clear information. Direct inquiry."}
+          </h2>
+        </div>
+        <Link className="button button--gold" to="/contact">
+          {copy.inquiry}
+          <ArrowRight aria-hidden="true" />
+        </Link>
+      </div>
+      <div className="shell footer-grid">
+        <div className="footer-brand">
+          <BrandLockup footer />
+          <p>
+            {language === "tr"
+              ? "Sprey kurutulmuş, aglomere ve dondurularak kurutulmuş çözünebilir kahve için bilgi platformu."
+              : "An information platform for spray dried, agglomerated and freeze dried soluble coffee."}
+          </p>
+        </div>
+        <div>
+          <strong>{language === "tr" ? "Keşfet" : "Explore"}</strong>
+          <Link to="/products">{copy.nav.products}</Link>
+          <Link to="/process">{copy.nav.process}</Link>
+          <Link to="/applications">{copy.nav.applications}</Link>
+        </div>
+        <div>
+          <strong>{language === "tr" ? "İletişim" : "Contact"}</strong>
+          <Link to="/contact">{copy.nav.contact}</Link>
+          <Link to="/privacy">{language === "tr" ? "Gizlilik" : "Privacy"}</Link>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          <a href={`tel:${CONTACT_PHONE_HREF}`}>{CONTACT_PHONE}</a>
+        </div>
+        <div>
+          <strong>{language === "tr" ? "Web sitesi" : "Website"}</strong>
+          <span>{CONTACT_WEBSITE}</span>
+          <span>
+            {language === "tr"
+              ? "Resmî çözünebilir kahve platformu"
+              : "Official soluble coffee platform"}
+          </span>
+          <span>
+            {language === "tr" ? "Resmî alan adı aktif" : "Official domain active"}
+          </span>
+        </div>
+      </div>
+      <div className="shell">
+        <GroupEcosystemBar language={language} currentId="coffee" />
+      </div>
+      <div className="shell footer-base">
+        <span>© {new Date().getFullYear()} Makendi.coffee</span>
+        <span>
+          {language === "tr"
+            ? "Geçici yapay zekâ görselleri ürün fotoğraflarıyla değiştirilecektir"
+            : "Temporary AI imagery will be replaced with product photography"}
+        </span>
+      </div>
+    </footer>
+  );
+}
 
 function NotFound({language}) { return <section className="section shell not-found"><span>404</span><h1>{language === "tr" ? "Bu sayfa bulunamadı." : "This page could not be found."}</h1><Link className="button button--dark" to="/">{language === "tr" ? "Ana sayfaya dön" : "Return home"}</Link></section>; }
 
