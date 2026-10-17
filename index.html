@@ -18,6 +18,59 @@
     <link rel="preload" href="/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>Makendi.coffee — Three forms of instant coffee</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://makendi.coffee/#organization",
+            "name": "Makendi.coffee",
+            "url": "https://makendi.coffee/",
+            "email": "info@makendi.com",
+            "telephone": "+902163407028",
+            "parentOrganization": {
+              "@type": "Organization",
+              "name": "Makendi Worldwide",
+              "url": "https://makendi.com.tr/"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://makendi.coffee/#website",
+            "url": "https://makendi.coffee/",
+            "name": "Makendi.coffee",
+            "publisher": { "@id": "https://makendi.coffee/#organization" },
+            "inLanguage": ["en", "tr"]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://makendi.coffee/#formats",
+            "name": "Makendi.coffee Soluble Coffee Formats",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Spray dried coffee",
+                "url": "https://makendi.coffee/products/spray-dried"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Agglomerated coffee",
+                "url": "https://makendi.coffee/products/agglomerated"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Freeze dried coffee",
+                "url": "https://makendi.coffee/products/freeze-dried"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

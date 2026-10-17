@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
 const outputDir = new URL("../test-output/", import.meta.url);
@@ -24,7 +25,7 @@ for (const check of checks) {
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
   await page.goto(`${baseUrl}${check.path}`, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: new URL(`${check.name}.png`, outputDir).pathname, fullPage: false });
+  await page.screenshot({ path: fileURLToPath(new URL(`${check.name}.png`, outputDir)), fullPage: false });
   const audit = await page.evaluate(() => ({
     clientWidth: document.documentElement.clientWidth,
     scrollWidth: document.documentElement.scrollWidth,
